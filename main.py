@@ -29,6 +29,9 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
     dest = os.path.join(out_dir, "entry.png")
     shutil.copyfile(src, dest)
+    if os.path.getsize(dest) != os.path.getsize(src):
+        print("copied file size mismatch", file=sys.stderr)
+        return 1
     print("wrote", dest)
     return 0
 
